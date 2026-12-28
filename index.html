@@ -32,8 +32,20 @@
       cursor: default;
     }
 
-    #topbar {
+    #ui-stage {
       position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 1440px;
+      height: 810px;
+      transform-origin: center center;
+      transform: translate(-50%, -50%) scale(var(--ui-scale, 1));
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    #topbar {
+      position: absolute;
       top: 0;
       left: 0;
       right: 0;
@@ -78,20 +90,8 @@
       justify-self: end;
     }
 
-    @media (max-width: 720px) {
-      #controls-hint {
-        display: none;
-      }
-      #topbar {
-        grid-template-columns: auto 1fr;
-      }
-      #counter {
-        justify-self: end;
-      }
-    }
-
     #status-banner {
-      position: fixed;
+      position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
@@ -126,12 +126,12 @@
     }
 
     #card-dock {
-      position: fixed;
+      position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 158px;
-      padding: 0 20px 6px;
+      height: 176px;
+      padding: 0 20px 8px;
       display: flex;
       justify-content: center;
       align-items: flex-end;
@@ -142,8 +142,8 @@
     #card-rail {
       position: relative;
       width: 100%;
-      max-width: 640px;
-      height: 152px;
+      max-width: 1160px;
+      height: 168px;
       display: flex;
       justify-content: center;
       align-items: flex-end;
@@ -154,10 +154,10 @@
     .card {
       position: absolute;
       left: 50%;
-      bottom: 8px;
-      width: 84px;
-      height: 112px;
-      margin-left: -42px;
+      bottom: 12px;
+      width: 92px;
+      height: 122px;
+      margin-left: -46px;
       background: #ffffff;
       border: 2.5px solid #000000;
       border-radius: 8px;
@@ -169,7 +169,7 @@
       padding: 8px 6px 6px;
       cursor: pointer;
       pointer-events: auto;
-      transform-origin: center 220%;
+      transform-origin: center center;
       transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1),
                   box-shadow 0.14s cubic-bezier(0.16, 1, 0.3, 1),
                   border-color 0.12s ease,
@@ -184,8 +184,8 @@
     }
 
     .card-shape {
-      width: 54px;
-      height: 54px;
+      width: 58px;
+      height: 58px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -193,7 +193,7 @@
     }
 
     .card-label {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
       color: #111111;
       line-height: 1;
@@ -211,24 +211,407 @@
       border-radius: 6px;
       pointer-events: none;
     }
+
+    #horse-select-modal {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(242, 238, 228, 0.55);
+      z-index: 30;
+    }
+
+    #horse-select-modal.hidden {
+      display: none;
+    }
+
+    .select-box {
+      background: #ffffff;
+      border: 3px solid #000000;
+      border-radius: 10px;
+      box-shadow: 0 7px 0 #000000;
+      padding: 24px 28px;
+      width: 460px;
+      text-align: center;
+      transform-origin: center center;
+      transform: scale(var(--ui-scale, 1));
+    }
+
+    .select-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: #111111;
+      margin: 0 0 18px;
+      letter-spacing: 0.02em;
+    }
+
+    #horse-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .horse-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: #fafaf9;
+      border: 2.5px solid #000000;
+      border-radius: 8px;
+      box-shadow: 0 3px 0 #000000;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.12s cubic-bezier(0.16, 1, 0.3, 1),
+                  background-color 0.12s ease;
+    }
+
+    .horse-option:hover,
+    .horse-option:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 #000000;
+      background: #fefce8;
+      outline: none;
+    }
+
+    .horse-option:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 #000000;
+    }
+
+    .horse-swatch {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 26px;
+      border: 2px solid #000000;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .horse-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .horse-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #111111;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .horse-speed {
+      font-size: 12px;
+      font-weight: 600;
+      color: #57534e;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    #left-sidebar {
+      position: absolute;
+      left: 18px;
+      top: 344px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 12;
+      pointer-events: auto;
+      width: 292px;
+    }
+
+    #effects-panel,
+    #standings-panel {
+      background: #ffffff;
+      border: 2.5px solid #000000;
+      border-radius: 8px;
+      box-shadow: 0 4px 0 #000000;
+      padding: 9px 10px 7px;
+      width: 100%;
+    }
+
+    .effects-panel-title {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #111111;
+      margin: 0 0 8px;
+      text-align: center;
+    }
+
+    .effects-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      table-layout: fixed;
+    }
+
+    .effects-table th,
+    .effects-table td {
+      border-bottom: 1.5px solid #e7e5e4;
+      padding: 6px 2px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .effects-table thead th {
+      border-bottom: 2px solid #000000;
+      padding: 0 2px 6px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #44403c;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .effects-table tbody tr:last-child td {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .effects-table tbody tr.is-bet {
+      background: #fefce8;
+    }
+
+    .effects-table tbody tr.is-bet td:first-child {
+      border-radius: 4px 0 0 4px;
+    }
+
+    .effects-table tbody tr.is-bet td:last-child {
+      border-radius: 0 4px 4px 0;
+    }
+
+    .eff-col-horse {
+      width: 58px;
+      text-align: left !important;
+      padding-left: 4px !important;
+    }
+
+    .eff-col-speed {
+      width: 44px;
+    }
+
+    .eff-horse-cell {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #111111;
+      white-space: nowrap;
+    }
+
+    .eff-swatch {
+      flex: 0 0 auto;
+      width: 20px;
+      height: 18px;
+      border: 1.8px solid #000000;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .eff-bet-diamond {
+      display: none;
+      width: 7px;
+      height: 7px;
+      background: #ffffff;
+      border: 1.5px solid #000000;
+      transform: rotate(45deg);
+      flex: 0 0 auto;
+    }
+
+    tr.is-bet .eff-bet-diamond {
+      display: inline-block;
+    }
+
+    .eff-weather-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+    }
+
+    .eff-weather-head svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .eff-weather-head span {
+      font-size: 9px;
+      font-weight: 700;
+      color: #57534e;
+      text-transform: none;
+      letter-spacing: 0;
+      line-height: 1;
+    }
+
+    .eff-base-speed {
+      font-size: 11px;
+      font-weight: 800;
+      color: #111111;
+      white-space: nowrap;
+    }
+
+    .eff-val-fast {
+      color: #15803d;
+      font-weight: 900;
+      font-size: 11px;
+      line-height: 1.1;
+      display: block;
+    }
+
+    .eff-val-slow {
+      color: #b91c1c;
+      font-weight: 900;
+      font-size: 11px;
+      line-height: 1.1;
+      display: block;
+    }
+
+    .eff-tiles {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #57534e;
+      line-height: 1.15;
+    }
+
+    .eff-none {
+      font-size: 12px;
+      font-weight: 700;
+      color: #a8a29e;
+    }
+
+    #standings-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .standing-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 6px;
+      border-radius: 5px;
+      background: #fafaf9;
+      border: 1.5px solid #e7e5e4;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .standing-row.is-bet {
+      background: #fefce8;
+      border-color: #000000;
+    }
+
+    .standing-rank {
+      flex: 0 0 auto;
+      width: 24px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1.5px solid #000000;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #111111;
+      background: #e7e5e4;
+      line-height: 1;
+    }
+
+    .standing-row[data-rank="1"] .standing-rank {
+      background: #facc15;
+    }
+
+    .standing-row[data-rank="2"] .standing-rank {
+      background: #d6d3d1;
+    }
+
+    .standing-row[data-rank="3"] .standing-rank {
+      background: #fdba74;
+    }
+
+    .standing-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: #111111;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .standing-row.is-bet .eff-bet-diamond {
+      display: inline-block;
+    }
+
+    .standing-progress {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      color: #57534e;
+      white-space: nowrap;
+    }
+
   </style>
 </head>
 <body>
   <canvas id="board"></canvas>
 
-  <header id="topbar">
-    <div id="title">BETTER BET!</div>
-    <div id="counter">Carte: 0</div>
-    <div id="controls-hint">A/D o ←/→ · Click · R · P/ESC</div>
-  </header>
+  <div id="ui-stage">
+    <header id="topbar">
+      <div id="title">BETTER BET!</div>
+      <div id="counter">Carte: 0</div>
+      <div id="controls-hint">A/D o ←/→ · Click · R · P/ESC</div>
+    </header>
 
-  <div id="status-banner" role="status" aria-live="polite">
-    <div id="status-title"></div>
-    <div id="status-sub"></div>
+    <div id="left-sidebar">
+      <aside id="effects-panel" aria-label="Effetti cavalli">
+        <h2 class="effects-panel-title">Effetti Cavalli</h2>
+        <table class="effects-table" id="effects-table"></table>
+      </aside>
+
+      <aside id="standings-panel" aria-label="Classifica in gara">
+        <h2 class="effects-panel-title">Classifica</h2>
+        <ol id="standings-list"></ol>
+      </aside>
+    </div>
+
+    <div id="status-banner" role="status" aria-live="polite">
+      <div id="status-title"></div>
+      <div id="status-sub"></div>
+    </div>
+
+    <div id="card-dock">
+      <div id="card-rail" aria-label="Carte meteo"></div>
+    </div>
   </div>
 
-  <div id="card-dock">
-    <div id="card-rail" aria-label="Carte meteo"></div>
+  <div id="horse-select-modal" role="dialog" aria-modal="true" aria-labelledby="select-title">
+    <div class="select-box">
+      <h2 class="select-title" id="select-title">Scegli il tuo cavallo</h2>
+      <div id="horse-options"></div>
+    </div>
   </div>
 
   <script>
@@ -239,9 +622,9 @@
       // COSTANTI DI GIOCO
       // ============================================================
       const TILE_COUNT = 40;
-      const TICK_SECONDS = 2.0;        // 1 casella ogni 2 secondi
-      const RED_FLASH_SECONDS = 1.0;   // casella rossa per 1 secondo dopo conferma
-      const MOVE_ANIM_SECONDS = 0.28;  // interpolazione visiva fluida
+      const RED_FLASH_SECONDS = 1.0;        // casella rossa per 1 secondo dopo conferma
+      const EFFECT_DURATION_SECONDS = 6.0;  // casella effetto blu per 6 secondi, poi torna gialla
+      const EFFECT_BLINK_START = 5.0;       // inizia a lampeggiare dopo 5 secondi (1 volta)
       const CARD_TYPES = ['rain', 'wind', 'sun', 'night'];
       const PINK_INDICES = new Set([5, 11, 17, 23, 29, 35]);
 
@@ -252,12 +635,52 @@
         night: { label: 'Notte' }
       };
 
-      // 4 cavalli ben distinti rispetto a giallo, rosa, blu e rosso flash
+      // 4 cavalli ben distinti con velocità individuale (secondi per casella) ed effetti per meteo
       const HORSES_DEF = [
-        { name: 'Cavallo 1', top: '#22c55e', sideA: '#16a34a', sideB: '#15803d', text: '#052e16' },
-        { name: 'Cavallo 2', top: '#a855f7', sideA: '#9333ea', sideB: '#6b21a8', text: '#ffffff' },
-        { name: 'Cavallo 3', top: '#fb923c', sideA: '#ea580c', sideB: '#c2410c', text: '#431407' },
-        { name: 'Cavallo 4', top: '#2dd4bf', sideA: '#0d9488', sideB: '#115e59', text: '#042f2e' }
+        {
+          name: 'Cavallo 1',
+          stepInterval: 0.82,
+          top: '#22c55e', sideA: '#16a34a', sideB: '#15803d', text: '#052e16',
+          effects: {
+            rain:  { delta: 0,    tiles: 0 },
+            wind:  { delta: -2,   tiles: 5 },
+            sun:   { delta: -1,   tiles: 3 },
+            night: { delta: 0,    tiles: 0 }
+          }
+        },
+        {
+          name: 'Cavallo 2',
+          stepInterval: 0.79,
+          top: '#a855f7', sideA: '#9333ea', sideB: '#6b21a8', text: '#ffffff',
+          effects: {
+            rain:  { delta: 0.1,  tiles: 2 },
+            wind:  { delta: 0,    tiles: 0 },
+            sun:   { delta: 0,    tiles: 0 },
+            night: { delta: -0.2, tiles: 3 }
+          }
+        },
+        {
+          name: 'Cavallo 3',
+          stepInterval: 0.74,
+          top: '#fb923c', sideA: '#ea580c', sideB: '#c2410c', text: '#431407',
+          effects: {
+            rain:  { delta: -0.4, tiles: 2 },
+            wind:  { delta: -0.3, tiles: 2 },
+            sun:   { delta: 0.2,  tiles: 3 },
+            night: { delta: 0,    tiles: 0 }
+          }
+        },
+        {
+          name: 'Cavallo 4',
+          stepInterval: 0.67,
+          top: '#2dd4bf', sideA: '#0d9488', sideB: '#115e59', text: '#042f2e',
+          effects: {
+            rain:  { delta: 0.3,  tiles: 3 },
+            wind:  { delta: 0.3,  tiles: 4 },
+            sun:   { delta: 0.4,  tiles: 6 },
+            night: { delta: 0,    tiles: 0 }
+          }
+        }
       ];
 
       // Geometria della pista ovale isometrica (40 caselle rettangolari uniformi)
@@ -307,6 +730,10 @@
       const bannerEl = document.getElementById('status-banner');
       const bannerTitleEl = document.getElementById('status-title');
       const bannerSubEl = document.getElementById('status-sub');
+      const selectModalEl = document.getElementById('horse-select-modal');
+      const horseOptionsEl = document.getElementById('horse-options');
+      const effectsTableEl = document.getElementById('effects-table');
+      const standingsListEl = document.getElementById('standings-list');
 
       // ============================================================
       // STATO DI GIOCO
@@ -316,20 +743,22 @@
       // Mano di carte disposte a ventaglio circolare
       let hand = [];
       let nextCardId = 1;
+      let lastStandingsSig = '';
       let selectedIndex = -1;   // carta scelta automaticamente (-1 se mazzo vuoto)
 
       let hoveredTile = -1;     // casella sotto il puntatore
       let hoveredHorse = -1;    // cavallo sotto il puntatore
-      let betHorseIndex = 0;    // cavallo scelto per la scommessa
+      let betHorseIndex = -1;   // cavallo scelto nella finestra iniziale
+      let raceStarted = false;  // la gara parte solo dopo la scelta
 
-      let tickAccum = 0;
-      let moveAnim = 1;
       let paused = false;
-      let raceFinished = false;
 
-      // Camera dinamica per riempire quasi tutto lo schermo
+      // Camera e scala proporzionale fissa (stage virtuale 1440×810)
+      const STAGE_W = 1440;
+      const STAGE_H = 810;
       let viewW = window.innerWidth;
       let viewH = window.innerHeight;
+      let uiScale = 1;
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
       let camScale = 50;
       let camOffsetX = 0;
@@ -446,14 +875,23 @@
       function computeCamera() {
         viewW = window.innerWidth;
         viewH = window.innerHeight;
+        uiScale = Math.min(viewW / STAGE_W, viewH / STAGE_H);
+        document.documentElement.style.setProperty('--ui-scale', uiScale.toFixed(5));
+
+        const stageW = STAGE_W * uiScale;
+        const stageH = STAGE_H * uiScale;
+        const stageLeft = (viewW - stageW) * 0.5;
+        const stageTop = (viewH - stageH) * 0.5;
+
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.round(viewW * dpr);
         canvas.height = Math.round(viewH * dpr);
 
         const topReserve = 58;
-        const bottomReserve = 162; // spazio fisso del ventaglio carte in basso
-        const padX = Math.max(24, viewW * 0.035);
-        const padY = Math.max(12, viewH * 0.02);
+        const bottomReserve = 180;
+        const leftReserve = 18 + 292 + 24; // margine + #left-sidebar + spazio pista
+        const padX = 28;
+        const padY = 18;
 
         let minX = Infinity, maxX = -Infinity;
         let minY = Infinity, maxY = -Infinity;
@@ -472,14 +910,18 @@
 
         const spanX = maxX - minX;
         const spanY = maxY - minY;
-        const availW = Math.max(160, viewW - padX * 2);
-        const availH = Math.max(140, viewH - topReserve - bottomReserve - padY * 2);
+        const availStageW = STAGE_W - leftReserve - padX * 2;
+        const availStageH = STAGE_H - topReserve - bottomReserve - padY * 2;
 
-        camScale = Math.min(availW / spanX, availH / spanY);
+        const stageCamScale = Math.min(availStageW / spanX, availStageH / spanY);
         const midX = (minX + maxX) * 0.5;
         const midY = (minY + maxY) * 0.5;
-        camOffsetX = viewW * 0.5 - midX * camScale;
-        camOffsetY = topReserve + padY + availH * 0.5 - midY * camScale;
+        const stageMidX = leftReserve + padX + availStageW * 0.5;
+        const stageMidY = topReserve + padY + availStageH * 0.5;
+
+        camScale = stageCamScale * uiScale;
+        camOffsetX = stageLeft + stageMidX * uiScale - midX * camScale;
+        camOffsetY = stageTop + stageMidY * uiScale - midY * camScale;
       }
 
       // ============================================================
@@ -494,28 +936,150 @@
         horses = HORSES_DEF.map((def, idx) => ({
           id: idx,
           name: def.name,
+          stepInterval: def.stepInterval,
+          effects: def.effects,
+          moveDuration: Math.min(0.26, def.stepInterval * 0.55),
           top: def.top,
           sideA: def.sideA,
           sideB: def.sideB,
           text: def.text,
           lane: idx,
           progress: 0,       // distanza in caselle (0..40)
-          fromProgress: 0    // per interpolazione morbida
+          fromProgress: 0,   // per interpolazione morbida
+          tickAccum: 0,
+          moveAnim: 1,
+          activeEffects: []  // lista di { delta, tilesLeft } sommati tra loro
         }));
 
-        // Regola 7: si inizia senza carte
+        // Regola 7: si inizia senza carte, in attesa della scelta del cavallo
         hand = [];
         nextCardId = 1;
         selectedIndex = -1;
         hoveredTile = -1;
         hoveredHorse = -1;
-        tickAccum = 0;
-        moveAnim = 1;
+        betHorseIndex = -1;
+        raceStarted = false;
         paused = false;
-        raceFinished = false;
 
+        renderEffectsTable();
+        lastStandingsSig = '';
+        updateStandings();
+        renderHorseSelector();
+        selectModalEl.classList.remove('hidden');
         computeCamera();
         renderHand();
+        updateBanner();
+        updateCursorStyle();
+      }
+
+      function renderEffectsTable() {
+        if (!effectsTableEl) return;
+        let thead = '<thead><tr>' +
+          '<th class="eff-col-horse">Cav.</th>' +
+          '<th class="eff-col-speed">Vel.</th>';
+        CARD_TYPES.forEach((type) => {
+          thead += '<th><div class="eff-weather-head" title="' + CARD_META[type].label + '">' +
+            createShapeSVG(type) +
+            '<span>' + CARD_META[type].label + '</span>' +
+          '</div></th>';
+        });
+        thead += '</tr></thead>';
+
+        let tbody = '<tbody>';
+        HORSES_DEF.forEach((def, idx) => {
+          const isBet = idx === betHorseIndex;
+          tbody += '<tr data-horse-idx="' + idx + '"' + (isBet ? ' class="is-bet"' : '') + '>';
+          tbody += '<td class="eff-col-horse">' +
+            '<div class="eff-horse-cell" title="' + def.name + '">' +
+              '<span class="eff-swatch" style="background:' + def.top + ';color:' + def.text + '">' + (idx + 1) + '</span>' +
+              '<span class="eff-horse-label">C' + (idx + 1) + '</span>' +
+              '<span class="eff-bet-diamond" aria-hidden="true"></span>' +
+            '</div>' +
+          '</td>';
+          tbody += '<td class="eff-col-speed"><span class="eff-base-speed">' +
+            def.stepInterval.toFixed(2).replace('.', ',') + 's</span></td>';
+
+          CARD_TYPES.forEach((type) => {
+            const eff = def.effects[type];
+            if (!eff || eff.delta === 0 || eff.tiles <= 0) {
+              tbody += '<td><span class="eff-none">—</span></td>';
+            } else {
+              const sign = eff.delta > 0 ? '+' : '';
+              const cls = eff.delta < 0 ? 'eff-val-fast' : 'eff-val-slow';
+              const valStr = sign + eff.delta.toFixed(1).replace('.', ',') + 's';
+              tbody += '<td><span class="' + cls + '">' + valStr + '</span>' +
+                '<span class="eff-tiles">×' + eff.tiles + '</span></td>';
+            }
+          });
+          tbody += '</tr>';
+        });
+        tbody += '</tbody>';
+
+        effectsTableEl.innerHTML = thead + tbody;
+      }
+
+      function updateEffectsTableHighlight() {
+        if (!effectsTableEl) return;
+        const rows = effectsTableEl.querySelectorAll('tbody tr');
+        rows.forEach((tr) => {
+          const idx = Number(tr.getAttribute('data-horse-idx'));
+          tr.classList.toggle('is-bet', idx === betHorseIndex);
+        });
+      }
+
+      function updateStandings() {
+        if (!standingsListEl || horses.length === 0) return;
+        const ranked = horses.slice().sort((a, b) => {
+          if (b.progress !== a.progress) return b.progress - a.progress;
+          return a.id - b.id;
+        });
+
+        const sig = ranked.map(h => h.id + ':' + h.progress + ':' + (h.id === betHorseIndex ? 1 : 0)).join(',');
+        if (sig === lastStandingsSig) return;
+        lastStandingsSig = sig;
+
+        let html = '';
+        for (let i = 0; i < ranked.length; i++) {
+          const h = ranked[i];
+          const rank = i + 1;
+          const isBet = h.id === betHorseIndex;
+          html += '<li class="standing-row' + (isBet ? ' is-bet' : '') + '" data-rank="' + rank + '">' +
+            '<span class="standing-rank">' + rank + '°</span>' +
+            '<span class="eff-swatch" style="background:' + h.top + ';color:' + h.text + '">' + (h.id + 1) + '</span>' +
+            '<span class="standing-name">' + h.name + '</span>' +
+            '<span class="eff-bet-diamond" aria-hidden="true"></span>' +
+            '<span class="standing-progress">' + h.progress + ' cas.</span>' +
+          '</li>';
+        }
+        standingsListEl.innerHTML = html;
+      }
+
+      function renderHorseSelector() {
+        horseOptionsEl.innerHTML = '';
+        HORSES_DEF.forEach((def, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'horse-option';
+          const speedText = def.stepInterval.toFixed(2).replace('.', ',') + ' s / casella';
+          btn.innerHTML =
+            '<span class="horse-swatch" style="background:' + def.top + ';color:' + def.text + '">' + (idx + 1) + '</span>' +
+            '<span class="horse-info">' +
+              '<span class="horse-name">' + def.name + '</span>' +
+              '<span class="horse-speed">' + speedText + '</span>' +
+            '</span>';
+          btn.addEventListener('click', () => startRaceWithHorse(idx));
+          horseOptionsEl.appendChild(btn);
+        });
+      }
+
+      function startRaceWithHorse(idx) {
+        if (idx < 0 || idx >= HORSES_DEF.length) return;
+        betHorseIndex = idx;
+        raceStarted = true;
+        paused = false;
+        selectModalEl.classList.add('hidden');
+        updateEffectsTableHighlight();
+        updateStandings();
         updateBanner();
         updateCursorStyle();
       }
@@ -592,21 +1156,29 @@
         );
       }
 
-      function computeFanAngle(idx, total) {
-        if (total <= 1) return 0;
-        const stepDeg = Math.min(11, 56 / (total - 1));
-        return (idx - (total - 1) * 0.5) * stepDeg;
-      }
-
       function applyFanTransforms() {
         const nodes = cardRailEl.querySelectorAll('.card');
         const total = nodes.length;
+        if (total === 0) return;
+
+        const mid = (total - 1) * 0.5;
+        const maxSpan = Math.min(1040, STAGE_W - 140);
+        const baseStepX = 86;
+        const stepX = total <= 1 ? 0 : Math.min(baseStepX, maxSpan / (total - 1));
+        const stepDeg = total <= 1 ? 0 : Math.min(5.5, 28 / (total - 1));
+
         nodes.forEach((el, idx) => {
           const isSel = idx === selectedIndex;
-          const angle = computeFanAngle(idx, total);
+          const offset = idx - mid;
+          const norm = mid > 0 ? offset / mid : 0;
+          const tx = offset * stepX;
+          const arcY = norm * norm * Math.min(20, (total - 1) * 4);
+          const angle = offset * stepDeg;
           const lift = isSel ? -22 : 0;
+
           el.classList.toggle('is-selected', isSel);
-          el.style.transform = 'rotate(' + angle.toFixed(2) + 'deg) translateY(' + lift + 'px)';
+          el.style.transform =
+            'translate(' + tx.toFixed(1) + 'px, ' + (arcY + lift).toFixed(1) + 'px) rotate(' + angle.toFixed(2) + 'deg)';
           el.style.zIndex = isSel ? '100' : String(idx + 1);
         });
       }
@@ -637,7 +1209,7 @@
 
           // Selezione automatica immediata passando col puntatore o cliccando
           el.addEventListener('mouseenter', () => {
-            if (paused || raceFinished) return;
+            if (paused) return;
             selectedIndex = idx;
             applyFanTransforms();
             updateCursorStyle();
@@ -645,7 +1217,7 @@
 
           el.addEventListener('click', (ev) => {
             ev.stopPropagation();
-            if (paused || raceFinished) return;
+            if (paused) return;
             selectedIndex = idx;
             applyFanTransforms();
             updateCursorStyle();
@@ -658,11 +1230,7 @@
       }
 
       function updateBanner() {
-        if (raceFinished) {
-          bannerTitleEl.textContent = 'Gara terminata!';
-          bannerSubEl.textContent = 'Premi R per ricominciare la gara';
-          bannerEl.classList.add('visible');
-        } else if (paused) {
+        if (paused) {
           bannerTitleEl.textContent = 'PAUSA';
           bannerSubEl.textContent = 'Premi P o ESC per riprendere · R per ricominciare';
           bannerEl.classList.add('visible');
@@ -677,13 +1245,11 @@
       }
 
       function updateCursorStyle() {
-        if (paused || raceFinished) {
+        if (!raceStarted || paused) {
           canvas.style.cursor = 'default';
           return;
         }
         if (selectedIndex !== -1 && hoveredTile !== -1 && isPlaceableTile(hoveredTile)) {
-          canvas.style.cursor = 'pointer';
-        } else if (hoveredHorse !== -1) {
           canvas.style.cursor = 'pointer';
         } else {
           canvas.style.cursor = 'default';
@@ -691,42 +1257,61 @@
       }
 
       // ============================================================
-      // LOGICA DI GARA (tick ogni 2 secondi)
-      // Regola 6: le carte non hanno nessun effetto sui cavalli
+      // LOGICA DI GARA (timer indipendente ed effetti velocità cumulabili per ogni cavallo)
       // ============================================================
-      function stepRaceTick() {
-        // Regola 5: al passaggio su una casella rosa si pesca SOLO UNA carta casuale
-        const pinkTilesThisTick = new Set();
+      function getTotalSpeedDelta(h) {
+        let sum = 0;
+        for (let i = 0; i < h.activeEffects.length; i++) {
+          sum += h.activeEffects[i].delta;
+        }
+        return Math.round(sum * 100) / 100;
+      }
 
-        for (let i = 0; i < horses.length; i++) {
-          const h = horses[i];
-          h.fromProgress = h.progress;
-          h.progress += 1;
+      function getMaxTilesLeft(h) {
+        let max = 0;
+        for (let i = 0; i < h.activeEffects.length; i++) {
+          if (h.activeEffects[i].tilesLeft > max) {
+            max = h.activeEffects[i].tilesLeft;
+          }
+        }
+        return max;
+      }
 
-          if (h.progress < TILE_COUNT) {
-            const tileIdx = h.progress % TILE_COUNT;
-            if (tiles[tileIdx].type === 'pink') {
-              pinkTilesThisTick.add(tileIdx);
-            }
+      function getHorseInterval(h) {
+        const delta = getTotalSpeedDelta(h);
+        return Math.max(0.1, Math.round((h.stepInterval + delta) * 100) / 100);
+      }
+
+      function stepHorse(h, pinkTilesThisFrame) {
+        h.fromProgress = h.progress;
+        h.progress += 1;
+
+        // Consuma 1 casella da ciascun effetto velocità attivo e rimuove quelli scaduti
+        for (let i = h.activeEffects.length - 1; i >= 0; i--) {
+          h.activeEffects[i].tilesLeft -= 1;
+          if (h.activeEffects[i].tilesLeft <= 0) {
+            h.activeEffects.splice(i, 1);
           }
         }
 
-        // Consegna 1 sola carta casuale per ogni casella rosa attraversata in questo turno
-        pinkTilesThisTick.forEach((tileIdx) => {
-          tiles[tileIdx].pinkPulse = 0.85;
-          giveCard();
-        });
+        const tileIdx = h.progress % TILE_COUNT;
+        const tile = tiles[tileIdx];
 
-        moveAnim = 0;
-
-        // Verifica fine gara (40 caselle completate)
-        if (horses.some(h => h.progress >= TILE_COUNT)) {
-          raceFinished = true;
-          selectedIndex = -1;
-          renderHand();
-          updateBanner();
-          updateCursorStyle();
+        // Solo il cavallo selezionato riceve le carte dalle caselle rosa
+        if (h.id === betHorseIndex && tile.type === 'pink') {
+          pinkTilesThisFrame.add(tileIdx);
         }
+
+        // Se il cavallo capita su una casella effetto blu, somma il nuovo effetto a quelli attivi
+        if (tile.type === 'effect' && tile.effect) {
+          const eff = h.effects[tile.effect];
+          if (eff && eff.delta !== 0 && eff.tiles > 0) {
+            h.activeEffects.push({ delta: eff.delta, tilesLeft: eff.tiles });
+          }
+        }
+
+        h.moveDuration = Math.min(0.26, getHorseInterval(h) * 0.55);
+        h.moveAnim = 0;
       }
 
       // ============================================================
@@ -745,7 +1330,7 @@
       }
 
       function getHorseBoxScreenPolys(horse) {
-        const pDisp = horse.fromProgress + (horse.progress - horse.fromProgress) * easeOutCubic(moveAnim);
+        const pDisp = horse.fromProgress + (horse.progress - horse.fromProgress) * easeOutCubic(horse.moveAnim);
         const s = START_SHIFT + (pDisp + 0.5) * TILE_LEN;
         const c = sampleTrack(s);
         const lat = LANE_OFFSETS[horse.lane];
@@ -821,25 +1406,17 @@
 
       canvas.addEventListener('click', (e) => {
         if (e.button !== 0) return;
-        if (paused || raceFinished) return;
+        if (!raceStarted || paused) return;
 
         const rect = canvas.getBoundingClientRect();
         const mx = e.clientX - rect.left;
         const my = e.clientY - rect.top;
 
         const tIdx = hitTestTile(mx, my);
-        const hIdx = hitTestHorse(mx, my);
 
         // Se una carta è selezionata (automaticamente) e si clicca una casella gialla valida, la si colloca
         if (selectedIndex !== -1 && tIdx !== -1 && isPlaceableTile(tIdx)) {
           placeSelectedCard(tIdx);
-          return;
-        }
-
-        // Altrimenti, se si clicca un cavallo, si cambia la scommessa
-        if (hIdx !== -1) {
-          betHorseIndex = hIdx;
-          return;
         }
       });
 
@@ -864,17 +1441,6 @@
         const k = e.key;
         const kl = k.toLowerCase();
 
-        // Pausa: ESC o P
-        if (k === 'Escape' || kl === 'p') {
-          if (!raceFinished) {
-            paused = !paused;
-            updateBanner();
-            updateCursorStyle();
-          }
-          e.preventDefault();
-          return;
-        }
-
         // Ricomincia gara: R
         if (kl === 'r') {
           resetGame();
@@ -882,13 +1448,25 @@
           return;
         }
 
-        if (paused || raceFinished) return;
-
-        // Selezione rapida cavallo 1-4
-        if (k === '1' || k === '2' || k === '3' || k === '4') {
-          betHorseIndex = Number(k) - 1;
+        // Selezione rapida cavallo 1-4 dalla finestra iniziale
+        if (!raceStarted) {
+          if (k === '1' || k === '2' || k === '3' || k === '4') {
+            startRaceWithHorse(Number(k) - 1);
+            e.preventDefault();
+          }
           return;
         }
+
+        // Pausa: ESC o P (solo a gara iniziata)
+        if (k === 'Escape' || kl === 'p') {
+          paused = !paused;
+          updateBanner();
+          updateCursorStyle();
+          e.preventDefault();
+          return;
+        }
+
+        if (paused) return;
 
         if (hand.length === 0) return;
 
@@ -911,8 +1489,9 @@
       });
 
       window.addEventListener('resize', () => {
-        // Ridimensiona solo la vista/scala del tabellone senza resettare la gara
+        // Ridimensiona solo la vista/scala del tabellone e il ventaglio carte senza resettare la gara
         computeCamera();
+        applyFanTransforms();
         render();
       });
 
@@ -943,6 +1522,14 @@
         return a * 0.5;
       }
 
+      function isEffectBlinkYellow(tile) {
+        if (tile.type !== 'effect') return false;
+        const elapsed = EFFECT_DURATION_SECONDS - tile.timer;
+        if (elapsed < EFFECT_BLINK_START) return false;
+        // 1 lampeggio nell'ultimo secondo (5,0s -> 5,5s giallo, poi 5,5s -> 6,0s blu)
+        return elapsed >= 5.00 && elapsed < 5.50;
+      }
+
       function getTileColors(tile) {
         if (tile.type === 'pink') {
           return { top: COLORS.pinkTop, side: COLORS.pinkSide, dark: COLORS.pinkSideDark };
@@ -951,6 +1538,9 @@
           return { top: COLORS.redTop, side: COLORS.redSide, dark: COLORS.redSideDark };
         }
         if (tile.type === 'effect') {
+          if (isEffectBlinkYellow(tile)) {
+            return { top: COLORS.yellowTop, side: COLORS.yellowSide, dark: COLORS.yellowSideDark };
+          }
           return { top: COLORS.blueTop, side: COLORS.blueSide, dark: COLORS.blueSideDark };
         }
         return { top: COLORS.yellowTop, side: COLORS.yellowSide, dark: COLORS.yellowSideDark };
@@ -1010,7 +1600,7 @@
 
       // Disegna la figura semplice dell'effetto meteo al centro di una casella blu (o anteprima hover)
       function drawWeatherSymbolOnTile(cx, cy, type, alpha, withBacking) {
-        const r = Math.max(9, Math.min(20, camScale * 0.34));
+        const r = camScale * 0.34;
         ctx.save();
         ctx.globalAlpha = alpha;
         ctx.translate(cx, cy);
@@ -1144,7 +1734,6 @@
         // Evidenziazione casella sotto il puntatore quando si ha una carta selezionata
         const isValidHover =
           !paused &&
-          !raceFinished &&
           selectedIndex !== -1 &&
           hoveredTile === tile.index &&
           isPlaceableTile(tile.index);
@@ -1180,17 +1769,18 @@
         const centerScr = project(tile.center.x, tile.center.y, 0.01);
 
         if (tile.type === 'effect' && tile.effect) {
-          drawWeatherSymbolOnTile(centerScr.x, centerScr.y, tile.effect, 1, true);
+          const alpha = isEffectBlinkYellow(tile) ? 0.35 : 1;
+          drawWeatherSymbolOnTile(centerScr.x, centerScr.y, tile.effect, alpha, true);
         } else if (isValidHover && selectedIndex !== -1 && hand[selectedIndex]) {
           drawWeatherSymbolOnTile(centerScr.x, centerScr.y, hand[selectedIndex].type, 0.55, true);
         } else if (tile.type === 'placing') {
           // Piccolo bordo interno bianco per far risaltare il rosso di conferma di 1 secondo
           ctx.save();
           const pulseRatio = Math.max(0, Math.min(1, tile.timer / RED_FLASH_SECONDS));
-          const rad = Math.max(5, Math.min(14, camScale * 0.25));
+          const rad = camScale * 0.25;
           ctx.beginPath();
           ctx.arc(centerScr.x, centerScr.y, rad, -Math.PI / 2, -Math.PI / 2 + pulseRatio * Math.PI * 2);
-          ctx.lineWidth = 3;
+          ctx.lineWidth = Math.max(1, 3 * uiScale);
           ctx.strokeStyle = '#ffffff';
           ctx.stroke();
           ctx.restore();
@@ -1199,8 +1789,8 @@
 
       function drawHorse(horse) {
         const g = getHorseBoxScreenPolys(horse);
-        const isBet = horse.id === betHorseIndex;
-        const isHover = horse.id === hoveredHorse && !paused && !raceFinished;
+        const isBet = raceStarted && horse.id === betHorseIndex;
+        const isHover = false;
 
         // 1. Ombra morbida rettangolare sotto il cavallo
         tracePoly(g.shadow);
@@ -1249,18 +1839,18 @@
         }
 
         // 4. Numero del cavallo sulla faccia superiore
-        const fontSize = Math.max(10, Math.round(camScale * 0.22));
-        ctx.font = '800 ' + fontSize + 'px system-ui, sans-serif';
+        const fontSize = Math.max(4, camScale * 0.22);
+        ctx.font = '800 ' + fontSize.toFixed(1) + 'px system-ui, sans-serif';
         ctx.fillStyle = horse.text;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(String(horse.id + 1), g.centerTop.x, g.centerTop.y + 0.5);
+        ctx.fillText(String(horse.id + 1), g.centerTop.x, g.centerTop.y + 0.5 * uiScale);
 
         // 5. Piccolo rombo bianco-nero sopra il cavallo su cui si scommette
         if (isBet) {
           const mx = g.centerTop.x;
-          const my = g.centerTop.y - Math.max(16, camScale * 0.34);
-          const sz = Math.max(5.5, Math.min(8, camScale * 0.14));
+          const my = g.centerTop.y - camScale * 0.36;
+          const sz = camScale * 0.14;
           ctx.beginPath();
           ctx.moveTo(mx, my - sz);
           ctx.lineTo(mx + sz * 0.85, my);
@@ -1269,12 +1859,44 @@
           ctx.closePath();
           ctx.fillStyle = '#ffffff';
           ctx.fill();
-          ctx.lineWidth = 2;
+          ctx.lineWidth = Math.max(0.8, 2 * uiScale);
           ctx.strokeStyle = '#000000';
           ctx.stroke();
         }
 
-        // 6. Niente indicatori effetto sui cavalli (Regola 6)
+        // 6. Piccola etichetta della variazione di velocità totale (effetti sommati) e caselle massime rimanenti
+        const totalDelta = getTotalSpeedDelta(horse);
+        const maxLeft = getMaxTilesLeft(horse);
+        if (maxLeft > 0 && totalDelta !== 0) {
+          const sign = totalDelta > 0 ? '+' : '';
+          const valStr = sign + totalDelta.toFixed(1).replace('.', ',') + 's ×' + maxLeft;
+          const bx = g.centerTop.x;
+          const by = g.centerTop.y - camScale * (isBet ? 0.72 : 0.44);
+
+          ctx.save();
+          const bFont = Math.max(4, 11 * uiScale);
+          ctx.font = '800 ' + bFont.toFixed(1) + 'px system-ui, sans-serif';
+          const tw = ctx.measureText(valStr).width;
+          const pw = tw + 10 * uiScale;
+          const ph = 18 * uiScale;
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = Math.max(0.7, 1.6 * uiScale);
+          ctx.beginPath();
+          if (typeof ctx.roundRect === 'function') {
+            ctx.roundRect(bx - pw * 0.5, by - ph * 0.5, pw, ph, 4 * uiScale);
+          } else {
+            ctx.rect(bx - pw * 0.5, by - ph * 0.5, pw, ph);
+          }
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = totalDelta < 0 ? '#15803d' : '#b91c1c';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(valStr, bx, by + 0.5 * uiScale);
+          ctx.restore();
+        }
       }
 
       function render() {
@@ -1336,7 +1958,7 @@
         const dt = Math.min(0.1, (now - lastTime) / 1000);
         lastTime = now;
 
-        if (!paused) {
+        if (raceStarted && !paused) {
           // Aggiornamento timer rosso 1s -> blu con figura semplice
           for (let i = 0; i < tiles.length; i++) {
             const tile = tiles[i];
@@ -1349,24 +1971,41 @@
                 tile.type = 'effect';
                 tile.effect = tile.pendingEffect;
                 tile.pendingEffect = null;
+                tile.timer = EFFECT_DURATION_SECONDS;
+              }
+            } else if (tile.type === 'effect') {
+              tile.timer -= dt;
+              if (tile.timer <= 0) {
+                tile.type = 'yellow';
+                tile.effect = null;
                 tile.timer = 0;
               }
             }
           }
 
-          // Movimento animato morbido dei cavalli
-          if (moveAnim < 1) {
-            moveAnim = Math.min(1, moveAnim + dt / MOVE_ANIM_SECONDS);
-          }
-
-          // Tick gara ogni 2 secondi
-          if (!raceFinished) {
-            tickAccum += dt;
-            while (tickAccum >= TICK_SECONDS && !raceFinished) {
-              tickAccum -= TICK_SECONDS;
-              stepRaceTick();
+          // Aggiornamento individuale di movimento e velocità per ciascun cavallo
+          const pinkTilesThisFrame = new Set();
+          for (let i = 0; i < horses.length; i++) {
+            const h = horses[i];
+            if (h.moveAnim < 1) {
+              h.moveAnim = Math.min(1, h.moveAnim + dt / h.moveDuration);
+            }
+            h.tickAccum += dt;
+            let curInterval = getHorseInterval(h);
+            while (h.tickAccum >= curInterval) {
+              h.tickAccum -= curInterval;
+              stepHorse(h, pinkTilesThisFrame);
+              curInterval = getHorseInterval(h);
             }
           }
+
+          // Regola 5: consegna 1 sola carta casuale per ogni casella rosa attraversata
+          pinkTilesThisFrame.forEach((tileIdx) => {
+            tiles[tileIdx].pinkPulse = 0.85;
+            giveCard();
+          });
+
+          updateStandings();
         }
 
         render();
